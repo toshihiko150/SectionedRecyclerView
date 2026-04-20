@@ -19,22 +19,21 @@ import android.support.v7.widget.RecyclerView;
 import android.view.View;
 import android.widget.TextView;
 
-import com.truizlop.sectionedrecyclerviewsample.R;
-
-import butterknife.Bind;
-import butterknife.ButterKnife;
+import com.truizlop.sectionedrecyclerviewsample.databinding.ViewCountItemBinding;
 
 /**
  * Created by tomas on 15/07/15.
  */
 public class CountItemViewHolder extends RecyclerView.ViewHolder {
-
-    @Bind({R.id.title}) TextView textView;
-    @Bind({R.id.container}) View containerView;
+    private ViewCountItemBinding binding;
+    private TextView textView;
+    private View containerView;
 
     public CountItemViewHolder(View itemView) {
         super(itemView);
-        ButterKnife.bind(this, itemView);
+        binding = ViewCountItemBinding.bind(itemView);
+        textView = binding.title;
+        containerView = binding.container;
     }
 
     public void render(String text, int color){

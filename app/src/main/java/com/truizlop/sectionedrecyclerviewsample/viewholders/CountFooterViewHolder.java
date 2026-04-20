@@ -18,21 +18,20 @@ package com.truizlop.sectionedrecyclerviewsample.viewholders;
 import android.support.v7.widget.RecyclerView;
 import android.view.View;
 import android.widget.TextView;
-import com.truizlop.sectionedrecyclerviewsample.R;
-
-import butterknife.Bind;
-import butterknife.ButterKnife;
+import com.truizlop.sectionedrecyclerviewsample.databinding.ViewCountFooterBinding;
 
 /**
  * Created by tomas on 15/07/15.
  */
 public class CountFooterViewHolder extends RecyclerView.ViewHolder {
 
-    @Bind({R.id.title}) TextView textView;
+    private ViewCountFooterBinding binding;
+    private TextView textView;
 
     public CountFooterViewHolder(View itemView) {
         super(itemView);
-        ButterKnife.bind(this, itemView);
+        binding = ViewCountFooterBinding.bind(itemView);
+        textView = binding.title;
     }
 
     public void render(String text){

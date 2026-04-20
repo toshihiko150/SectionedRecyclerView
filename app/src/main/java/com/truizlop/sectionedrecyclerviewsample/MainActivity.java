@@ -18,33 +18,32 @@ package com.truizlop.sectionedrecyclerviewsample;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.GridLayoutManager;
-import android.support.v7.widget.RecyclerView;
 
 import com.truizlop.sectionedrecyclerview.SectionedSpanSizeLookup;
-
-import butterknife.Bind;
-import butterknife.ButterKnife;
+import com.truizlop.sectionedrecyclerviewsample.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
 
-    @Bind({R.id.recycler}) RecyclerView recycler;
+    private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-        ButterKnife.bind(this);
+
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
         setupRecycler();
     }
 
     protected void setupRecycler(){
         CountSectionAdapter adapter = new CountSectionAdapter(this);
-        recycler.setAdapter(adapter);
+        binding.recycler.setAdapter(adapter);
 
         GridLayoutManager layoutManager = new GridLayoutManager(this, 2);
         SectionedSpanSizeLookup lookup = new SectionedSpanSizeLookup(adapter, layoutManager);
         layoutManager.setSpanSizeLookup(lookup);
-        recycler.setLayoutManager(layoutManager);
+        binding.recycler.setLayoutManager(layoutManager);
     }
 
 }
